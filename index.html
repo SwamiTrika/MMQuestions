@@ -234,6 +234,18 @@ main>section{min-width:0}
 .dots i{width:6px;height:6px;border-radius:50%;background:var(--line-2)}
 .dots i.on{background:var(--accent)}
 
+/* Welcome overlay */
+#welcome{position:fixed;inset:0;z-index:80;display:grid;place-items:center;padding:24px;
+  background:radial-gradient(ellipse at 50% 35%, rgba(232,176,74,.10), transparent 60%), rgba(8,9,12,.92);backdrop-filter:blur(6px)}
+#welcome[hidden]{display:none}
+.wel-card{max-width:760px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:14px}
+.wel-card .eyebrow{color:var(--accent)}
+.wel-card h2{margin:0;font-size:clamp(22px,4.2vw,42px);line-height:1.12;font-weight:700;letter-spacing:-.02em}
+.wel-card p{margin:0 0 10px;color:#c3c7cf;font-size:16px;line-height:1.55;max-width:440px}
+.btn.big{padding:12px 24px;font-size:15px;border-radius:12px}
+.linkbtn{background:none;border:0;color:var(--faint);font-size:12.5px;text-decoration:underline;text-underline-offset:3px}
+.linkbtn:hover{color:var(--muted)}
+
 /* Modal */
 dialog{background:#1c2029;color:var(--text);border:1px solid var(--line-2);border-radius:14px;padding:20px;max-width:440px;width:calc(100vw - 32px)}
 dialog::backdrop{background:rgba(5,6,9,.7)}
@@ -325,6 +337,16 @@ dialog input{width:100%;background:var(--bg);border:1px solid var(--line-2);bord
 <p class="foot">Your work saves automatically in this browser, so you can close the page and come back to it on the same computer. When you're done, press <b>Export</b> and send the file to the design team.</p>
 
 <div id="toast" role="status" aria-live="polite"></div>
+
+<div id="welcome" role="dialog" aria-modal="true" aria-labelledby="welTitle" hidden>
+  <div class="wel-card">
+    <div class="eyebrow">Mystic's Musings · Tome Edition</div>
+    <h2 id="welTitle"><span style="white-space:nowrap">Mystic's Musings Landing Page</span><br>Questions Ladder</h2>
+    <p>Help us understand which questions matter most to our core visitors, so the landing page answers them.</p>
+    <button class="btn primary big" id="welGo">Let's get started</button>
+    <button class="linkbtn" id="welSkip">Skip the walkthrough</button>
+  </div>
+</div>
 
 <div id="tourShade" aria-hidden="true">
   <div id="tourHole"></div>
@@ -931,7 +953,7 @@ const TOUR = [
   { sel:"#bucketPanel", title:"Question buckets", body:`<p>Questions a reader might ask, grouped into buckets.</p><ul><li>Use the <b>arrows</b> to move between buckets.</li><li><b>Drag cards up or down</b> to rank them. The top 3 get highlighted.</li><li>Missing a question? <b>Add your own</b> at the bottom.</li><li>Press the <b>speech bubble</b> to leave a note on why it matters.</li></ul>` },
   { sel:"#rankPanel", title:"Your shortlist", body:`<p>This is the list that counts: the questions the page should answer.</p><ul><li><b>Drag cards here</b> from any bucket, or press <b>＋</b> on a card.</li><li>Drag to put them in order. The <b>top 7</b> are numbered and highlighted.</li><li>Press <b>×</b> to take one out.</li></ul>` },
   { sel:"#conceptTabs", title:"Now do Concept 2", body:`<p>There are two concepts. Each has its own bucket order, shortlist, notes and concept edits.</p><ul><li>Switch with the <b>Concept 1 / Concept 2</b> tabs.</li><li>The first time you open Concept 2, the <b>Common</b> questions you shortlisted in Concept 1 come with you, in the same order. Adjust them from there.</li><li>Questions you add show up in both concepts.</li></ul>` },
-  { sel:"#actionsBar", title:"Send it to us", body:`<ul><li>Your work <b>saves automatically</b> in this browser. Close the page and come back any time on the same computer.</li><li>When you're done, type <b>your name</b> and press <b>Export</b>. One file holds both concepts.</li><li>Send the file to the design team so we can combine everyone's lists.</li><li><b>Import</b> loads a file back in if you want to keep working on it.</li></ul>` }
+  { sel:"#actionsBar", title:"Send it to us", body:`<ul><li>Your work <b>saves automatically</b> in this browser. Close the page and come back any time on the same computer.</li><li>When you're done, type <b>your name</b> and press <b>Export</b>. One file holds both concepts.</li><li>Send the file to the design team so we can combine everyone's lists.</li><li><b>Import</b> loads a file back in if needed.</li></ul>` }
 ];
 let tourI = 0;
 function placeTour(){
@@ -982,7 +1004,10 @@ if(S.activeConcept > 0) seedFromConcept1(C()); else C();
 render();
 if(typeof Sortable !== "undefined") initSortables();
 else toast("Drag and drop unavailable. Use the ＋ buttons instead");
-if(!S.toured) setTimeout(startTour, 350);
+function closeWelcome(){ $("#welcome").hidden = true; }
+$("#welGo").onclick = () => { closeWelcome(); startTour(); };
+$("#welSkip").onclick = () => { closeWelcome(); S.toured = true; save(); };
+if(!S.toured){ $("#welcome").hidden = false; $("#welGo").focus(); }
 })();
 </script>
 </body>
