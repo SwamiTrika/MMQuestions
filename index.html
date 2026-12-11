@@ -246,11 +246,57 @@ main>section{min-width:0}
 .linkbtn{background:none;border:0;color:var(--faint);font-size:12.5px;text-decoration:underline;text-underline-offset:3px}
 .linkbtn:hover{color:var(--muted)}
 
+/* Consolidated view */
+[hidden]{display:none !important}
+.grid3{max-width:1600px;margin:0 auto;padding:16px 24px 60px;display:grid;grid-template-columns:minmax(260px,330px) minmax(340px,1fr) minmax(340px,1fr);gap:22px;align-items:start}
+.grid3>section{min-width:0}
+@media (max-width:1100px){.grid3{grid-template-columns:1fr 1fr}#cctx{grid-column:1/-1}}
+@media (max-width:760px){.grid3{grid-template-columns:1fr;padding:12px 14px 40px}}
+.ctxcol{display:flex;flex-direction:column;gap:12px}
+@media (min-width:1101px){.ctxcol{position:sticky;top:150px;max-height:calc(100vh - 170px);overflow:auto;padding-right:4px}}
+.cons-bar{max-width:1600px;margin:0 auto;padding:16px 24px 0;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.cons-label{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:600}
+#people{display:flex;gap:6px;flex-wrap:wrap;flex:1;align-items:center}
+.pchip{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line-2);background:var(--panel);color:var(--text);padding:5px 6px 5px 12px;border-radius:999px;font-size:13px;cursor:pointer}
+.pchip.all{padding:5px 12px}
+.pchip:hover{background:var(--panel-2)}
+.pchip.on{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 14%,var(--panel))}
+.pchip.off{opacity:.45}
+.pchip .cnt{font-size:11px;color:var(--muted)}
+.px{border:0;background:transparent;color:var(--faint);width:20px;height:20px;border-radius:50%;display:grid;place-items:center;font-size:15px;line-height:1}
+.px:hover{background:rgba(255,255,255,.08);color:var(--text)}
+.cdl{margin:8px 0 0;display:grid;gap:8px}
+.cdl dt{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.cdl dd{margin:2px 0 0;color:#d6d8dd;font-size:13px}
+.cdl dd.quote{font-style:italic}
+.cdl dd.was{color:var(--faint);font-size:12px;text-decoration:line-through;text-decoration-color:rgba(255,255,255,.25)}
+.cdl dd.alt{font-size:12.5px;color:#cfd2d8;border-left:2px solid var(--accent);padding-left:8px;margin-top:4px}
+.cdl dd.alt b{color:var(--accent);font-weight:600}
+.aud-item .cdl{margin-top:4px;gap:6px}
+.cnote{font-size:12px;color:var(--muted);margin-top:2px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-style:italic}
+.cnote b{font-style:normal;color:#cfd2d8;font-weight:600}
+.head-row{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.head-row .btn{flex:none;white-space:nowrap}
+.cons-empty{list-style:none;display:flex;flex-direction:column;align-items:center;gap:10px;padding:40px 10px;text-align:center}
+#fList{border:1.5px dashed transparent;border-radius:12px;padding:2px;transition:border-color .15s,background .15s}
+#fList.empty{border-color:var(--line-2);min-height:220px;background:rgba(255,255,255,.015)}
+#fList.drop-hot{border-color:var(--accent);background:rgba(232,176,74,.05)}
+#fList .card.top{background:color-mix(in srgb,var(--accent) 10%,var(--panel-2));border-color:color-mix(in srgb,var(--accent) 35%,transparent);border-left-color:var(--tone)}
+#fList .card.top .num{color:var(--accent)}
+#fList,#cList{gap:4px}
+.ftools{display:flex;gap:8px;align-items:center;margin-top:12px;border-top:1px solid var(--line);padding-top:12px}
+#fPanel{background:linear-gradient(180deg,#1a1d24,#171a21)}
+@media (hover:hover){
+  #fList .card.rk .ib{opacity:0;transition:opacity .12s}
+  #fList .card.rk:hover .ib,#fList .card.rk:focus-within .ib,#fList .card.rk .ib.has-note{opacity:1}
+  #cList .card.rk .ib{opacity:1}
+}
+
 /* Modal */
 dialog{background:#1c2029;color:var(--text);border:1px solid var(--line-2);border-radius:14px;padding:20px;max-width:440px;width:calc(100vw - 32px)}
 dialog::backdrop{background:rgba(5,6,9,.7)}
 dialog h4{margin:0 0 8px;font-size:17px}
-dialog p{margin:0 0 14px;color:#cfd2d8}
+dialog p{margin:0 0 14px;color:#cfd2d8;white-space:pre-line}
 dialog .row{display:flex;gap:8px;justify-content:flex-end}
 dialog input{width:100%;background:var(--bg);border:1px solid var(--line-2);border-radius:10px;padding:9px 12px;outline:0;margin-bottom:14px}
 </style>
@@ -264,6 +310,7 @@ dialog input{width:100%;background:var(--bg);border:1px solid var(--line-2);bord
       <h1 id="superTitle">Concept 1 — Sadhguru and the Mystic Dimensions</h1>
     </div>
     <div class="concept-switch" id="conceptTabs" role="tablist" aria-label="Concept"></div>
+    <div class="concept-switch mode" id="modeTabs" role="tablist" aria-label="View"></div>
     <div class="spacer"></div>
     <div class="actions" id="actionsBar">
       <div class="name"><label for="who">Your name</label><input id="who" placeholder="Type your name" autocomplete="name"></div>
@@ -280,7 +327,7 @@ dialog input{width:100%;background:var(--bg);border:1px solid var(--line-2);bord
   </div>
 </header>
 
-<main>
+<main id="mineView">
   <!-- LEFT: context -->
   <section id="ctx" aria-label="Audience and concept">
     <div class="col-h"><h2><span class="step">1</span>Who &amp; what</h2></div>
@@ -334,7 +381,55 @@ dialog input{width:100%;background:var(--bg);border:1px solid var(--line-2);bord
   </section>
 </main>
 
-<p class="foot">Your work saves automatically in this browser, so you can close the page and come back to it on the same computer. When you're done, press <b>Export</b> and send the file to the design team.</p>
+<div id="consView" hidden>
+  <div class="cons-bar">
+    <span class="cons-label">People</span>
+    <div id="people"></div>
+    <button class="btn" id="cImport"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 15V3M7 8l5-5 5 5M5 21h14"/></svg>Import files</button>
+    <input type="file" id="cFile" accept="application/json,.json" multiple hidden>
+  </div>
+  <div class="grid3">
+    <section id="cctx" class="ctxcol" aria-label="Audience and concept"></section>
+    <section aria-label="Their rankings">
+      <div class="col-h"><h2>Rankings</h2></div>
+      <div class="panel">
+        <div class="bucket-nav" id="cNav">
+          <button class="navbtn" id="cPrev" aria-label="Previous"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M15 18l-6-6 6-6"/></svg></button>
+          <span class="of" id="cOf"></span>
+          <button class="navbtn" id="cNext" aria-label="Next"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M9 18l6-6-6-6"/></svg></button>
+          <div id="cPill"></div>
+        </div>
+        <div class="bucket-head" id="cHead"></div>
+        <ul class="list" id="cList"></ul>
+      </div>
+    </section>
+    <section aria-label="Final list">
+      <div class="col-h"><h2>Final list</h2></div>
+      <div class="panel" id="fPanel">
+        <div class="rank-head">
+          <div>
+            <h3>Final Ranking</h3>
+            <p>Drag cards in from anyone, then rank them. This list stays put when you switch people.</p>
+          </div>
+          <div class="counter" id="fCounter"></div>
+        </div>
+        <div class="rank-wrap">
+          <ul class="list" id="fList"></ul>
+          <div class="empty-msg" id="fEmpty"><div>Drag cards here<br>or use <b style="color:var(--text)">Move all</b></div></div>
+        </div>
+        <div class="ftools" id="fTools">
+          <button class="btn" data-act="fcopy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a1 1 0 0 1 1-1h9"/></svg>Copy as text</button>
+          <button class="btn" data-act="fexport"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>Export</button>
+          <span class="spacer"></span>
+          <button class="btn ghost" data-act="fclear">Clear</button>
+        </div>
+      </div>
+    </section>
+  </div>
+</div>
+
+<p class="foot" id="footCons" hidden>Imported files and your final lists are saved in this browser. <b>Export</b> saves both concepts' final lists to one file.</p>
+<p class="foot" id="footMine">Your work saves automatically in this browser, so you can close the page and come back to it on the same computer. When you're done, press <b>Export</b> and send the file to the design team.</p>
 
 <div id="toast" role="status" aria-live="polite"></div>
 
@@ -568,6 +663,7 @@ const ICON = {
   note:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 5h16v11H9l-5 4z"/></svg>',
   x:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6 6l12 12M18 6L6 18"/></svg>',
   edit:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg>',
+  arrow:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>',
   trash:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg>'
 };
 
@@ -760,8 +856,10 @@ function setConcept(i){
   const cs = C(); const wasSeeded = cs.seeded;
   const brought = i > 0 ? seedFromConcept1(cs) : 0;
   openNotes.clear(); save(); render();
+  if(K.mode === "cons") renderCons();
   window.scrollTo({top:0});
-  if(i > 0 && !wasSeeded) toast(brought ? `Brought over your ${brought} Common pick${brought>1?"s":""} from Concept 1` : "Common bucket order carried over from Concept 1");
+  if(K.mode === "cons") toast(`Concept ${CONCEPTS[i].n}`);
+  else if(i > 0 && !wasSeeded) toast(brought ? `Brought over your ${brought} Common pick${brought>1?"s":""} from Concept 1` : "Common bucket order carried over from Concept 1");
   else toast(`Switched to Concept ${CONCEPTS[i].n}`);
 }
 
@@ -997,13 +1095,342 @@ addEventListener("keydown", e => {
   if(e.key==="ArrowLeft") $("#tourBack").click();
 });
 
+
+/* ================= Consolidated Rankings ================= */
+const CKEY = APP_ID + ":consolidate:v1";
+const ALL = "__all__";
+function freshK(){ return { mode:"mine", people:{}, ids:[], active:ALL, view:0, finals:{}, custom:{} }; }
+function loadK(){ try{ const r = localStorage.getItem(CKEY); if(r) return Object.assign(freshK(), JSON.parse(r)); }catch(e){} return freshK(); }
+let K = loadK();
+function saveK(){ try{ localStorage.setItem(CKEY, JSON.stringify(K)); }catch(e){ toast("Couldn't save in this browser"); } }
+const cid = () => CC().id;
+function CQ(id){ return BASE[id] || K.custom[id]; }
+function cBucket(id){ return BUCKETS.find(b => b.id === (CQ(id)||{}).bucket); }
+function finalOf(c){ return K.finals[c] = K.finals[c] || { ranking:[], notes:{} }; }
+function peopleIn(c){ return K.ids.map(id => K.people[id]).filter(p => p && p.concepts[c]); }
+const avg = a => a.reduce((x,y)=>x+y,0) / a.length;
+const pts = r => r <= TOP_RANK ? (TOP_RANK - r + 1) + 3 : 1;   // #1 = 10 … #7 = 4, below the top 7 = 1
+function rebuildCustom(){
+  const prior = K.custom || {}; K.custom = {};
+  K.ids.forEach(pid => Object.assign(K.custom, K.people[pid].custom || {}));
+  Object.values(K.finals).forEach(F => F.ranking.forEach(id => { if(!BASE[id] && !K.custom[id] && prior[id]) K.custom[id] = prior[id]; }));
+}
+function addedBy(id){ const pid = K.ids.find(p => K.people[p].custom && K.people[p].custom[id]); return pid ? K.people[pid].name : ""; }
+
+function parsePerson(j, fname){
+  if(!j || j.app !== APP_ID) throw new Error("not a Question Ladder file");
+  if(j.type === "final") throw new Error("this is a final-list export, not a team member's file");
+  const concepts = Array.isArray(j.concepts) ? j.concepts
+    : (Array.isArray(j.shortlist) ? [{ id:(j.concept && j.concept.id) || "concept-1", shortlist:j.shortlist, buckets:j.buckets }] : null);
+  if(!concepts) throw new Error("no rankings found in it");
+  const name = String(j.participant || "").trim() || fname.replace(/\.json$/i, "");
+  const custom = {};
+  const addCustom = it => { if(it && it.custom && typeof it.id === "string" && typeof it.text === "string" && BUCKETS.some(b => b.id === it.bucket) && !BASE[it.id]) custom[it.id] = { id:it.id, text:it.text.slice(0,240), bucket:it.bucket, custom:true }; };
+  (j.addedQuestions || []).forEach(it => addCustom(Object.assign({ custom:true }, it)));
+  const known = id => !!(BASE[id] || custom[id]);
+  const p = { id: slug(name) || ("p-" + Date.now()), name: name.slice(0,80), file: fname, exportedAt: j.exportedAt || "", concepts:{}, audiences:{}, custom };
+  concepts.forEach(c => {
+    if(!CONCEPTS.some(x => x.id === c.id)) return;
+    const notes = {};
+    (c.shortlist || []).forEach(it => { addCustom(it); if(it.note) notes[it.id] = String(it.note).slice(0,1000); });
+    const buckets = {};
+    (c.buckets || []).forEach(b => { buckets[b.id] = (b.ranked || []).map(it => { addCustom(it); if(it.note) notes[it.id] = String(it.note).slice(0,1000); return it.id; }); });
+    Object.keys(buckets).forEach(k => buckets[k] = buckets[k].filter(known));
+    const edits = {};
+    if(c.conceptText) FIELDS.forEach(f => { const t = c.conceptText[f.key]; if(t && t.edited && typeof t.value === "string") edits[f.key] = t.value; });
+    p.concepts[c.id] = { shortlist:[...new Set((c.shortlist || []).map(it => it.id).filter(known))], buckets, notes, edits };
+  });
+  (j.audiences || []).forEach(a => {
+    const e = {}; AUD_FIELDS.forEach(f => { const t = a.text && a.text[f.key]; if(t && t.edited && typeof t.value === "string") e[f.key] = t.value; });
+    if(Object.keys(e).length) p.audiences[a.id] = e;
+  });
+  if(!Object.keys(p.concepts).length) throw new Error("it has no concept rankings");
+  return p;
+}
+
+function combined(c){
+  const M = {};
+  peopleIn(c).forEach(p => p.concepts[c].shortlist.forEach((id,i) => {
+    const m = M[id] = M[id] || { id, pts:0, by:[], ranks:[] };
+    m.pts += pts(i+1); m.by.push(p.name); m.ranks.push(i+1);
+  }));
+  return Object.values(M).filter(m => CQ(m.id)).sort((a,b) => b.pts - a.pts || b.by.length - a.by.length || avg(a.ranks) - avg(b.ranks));
+}
+function pickedBy(c, id){ return peopleIn(c).filter(p => p.concepts[c].shortlist.includes(id)).map(p => p.name); }
+function bucketCombined(c, bid){
+  const all = baseOrder(bid, K.custom); const M = {}; all.forEach(id => M[id] = []);
+  peopleIn(c).forEach(p => (p.concepts[c].buckets[bid] || []).forEach((id,i) => { if(M[id]) M[id].push(i+1); }));
+  return all.map(id => ({ id, a: M[id].length ? avg(M[id]) : 999 })).sort((x,y) => x.a - y.a).map(x => x.id);
+}
+
+/* ---- render ---- */
+const openFNotes = new Set();
+function renderCons(){
+  if(K.active !== ALL && !K.people[K.active]) K.active = ALL;
+  renderPeople(); renderCCtx(); renderCMid(); renderCFinal();
+}
+function renderPeople(){
+  const c = cid(), n = peopleIn(c).length;
+  $("#people").innerHTML = (K.ids.length ? `<button class="pchip all ${K.active===ALL?'on':''}" data-p="${ALL}">Everyone combined <span class="cnt">${n}</span></button>` : `<span class="hint" style="margin:0">No files yet</span>`) +
+    K.ids.map(pid => { const p = K.people[pid], has = !!p.concepts[c];
+      return `<span class="pchip ${K.active===pid?'on':''} ${has?'':'off'}" data-p="${esc(pid)}" role="button" tabindex="0" title="${has ? esc(p.file) : esc(p.name)+" didn't do Concept "+CC().n}">${esc(p.name)}<button class="px" data-rm="${esc(pid)}" aria-label="Remove ${esc(p.name)}" title="Remove">×</button></span>`; }).join("");
+}
+function fieldRow(label, orig, mine, others, quote){
+  const qt = s => quote ? `“${esc(s)}”` : esc(s);
+  let h = `<div><dt>${esc(label)}${mine!=null?' <span class="edited-flag">edited</span>':''}${others&&others.length?` <span class="edited-flag">${others.length} edit${others.length>1?'s':''}</span>`:''}</dt><dd class="${quote?'quote':''}">${qt(mine!=null?mine:orig)}</dd>`;
+  if(mine != null) h += `<dd class="was">Was: ${qt(orig)}</dd>`;
+  (others || []).forEach(o => h += `<dd class="alt"><b>${esc(o.name)}:</b> ${qt(o.value)}</dd>`);
+  return h + `</div>`;
+}
+function renderCCtx(){
+  const c = cid(), cd = CC(), P = K.active === ALL ? null : K.people[K.active];
+  const ppl = P ? [] : K.ids.map(id => K.people[id]);
+  const audEdits = P ? Object.keys(P.audiences).length : ppl.filter(p => Object.keys(p.audiences).length).length;
+  const aud = AUDIENCES.map(a => {
+    const rows = AUD_FIELDS.map(f => {
+      const mine = P && P.audiences[a.id] && typeof P.audiences[a.id][f.key] === "string" ? P.audiences[a.id][f.key] : null;
+      const others = P ? null : ppl.filter(p => p.audiences[a.id] && typeof p.audiences[a.id][f.key] === "string").map(p => ({ name:p.name, value:p.audiences[a.id][f.key] }));
+      return fieldRow(f.label, a.text[f.key], mine, others);
+    }).join("");
+    return `<section class="aud-item" style="--t:${a.tone}"><div class="aud-h"><span class="tier">${a.tier}</span></div><dl class="cdl">${rows}</dl></section>`;
+  }).join("");
+  const pc = P && P.concepts[c];
+  const cEdits = P ? (pc ? Object.keys(pc.edits).length : 0) : peopleIn(c).filter(p => Object.keys(p.concepts[c].edits).length).length;
+  const conceptRows = FIELDS.map(f => {
+    const mine = pc && typeof pc.edits[f.key] === "string" ? pc.edits[f.key] : null;
+    const others = P ? null : peopleIn(c).filter(p => typeof p.concepts[c].edits[f.key] === "string").map(p => ({ name:p.name, value:p.concepts[c].edits[f.key] }));
+    return fieldRow(f.label, cd.text[f.key], mine, others, f.quote);
+  }).join("");
+  const who = P ? esc(P.name) + "'s" : "Everyone's";
+  $("#cctx").innerHTML = `<div class="col-h"><h2>${who} audience &amp; concept</h2></div>
+    <details class="ctx-card aud"><summary><div><div class="ctx-label" style="color:var(--muted)">Audience</div><h3>${audEdits ? (P ? `${audEdits} audience${audEdits>1?'s':''} edited` : `Edited by ${audEdits} ${audEdits>1?'people':'person'}`) : 'No changes'}</h3></div><span class="chev" aria-hidden="true"></span></summary><div class="aud-list">${aud}</div></details>
+    <details class="ctx-card concept" open><summary><div><div class="ctx-label">${esc(cd.label)}</div><h3>${P && !pc ? `${esc(P.name)} didn't do this concept` : cEdits ? (P ? 'Edited' : `Edited by ${cEdits} ${cEdits>1?'people':'person'}`) : 'No changes'}</h3></div><span class="chev" aria-hidden="true"></span></summary><dl class="cdl">${conceptRows}</dl></details>`;
+}
+function srcCard(id, i, isShort, P, comb){
+  const c = cid(), item = CQ(id), b = cBucket(id); if(!item || !b) return "";
+  const F = finalOf(c).ranking, inF = F.includes(id);
+  const top = isShort ? i < TOP_RANK : i < TOP_BUCKET;
+  const by = pickedBy(c, id), tot = peopleIn(c).length;
+  const meta = [];
+  if(isShort) meta.push(`<span class="bk">${esc(b.short)}</span>`);
+  if(comb) meta.push(`<span class="bk" style="color:var(--text)">${comb.pts} pts</span>`);
+  meta.push(`<span class="bk" style="color:var(--muted)" title="${esc(by.join(', ') || 'Nobody shortlisted this')}">${by.length}/${tot} picked</span>`);
+  if(item.custom) meta.push(`<span class="bk" style="color:var(--accent)">Added by ${esc(addedBy(id) || 'someone')}</span>`);
+  if(inF) meta.push(`<span class="bk" style="color:var(--ok)">Final #${F.indexOf(id)+1}</span>`);
+  const notes = P ? (P.concepts[c].notes[id] ? [{ name:P.name, note:P.concepts[c].notes[id] }] : [])
+                  : peopleIn(c).filter(p => p.concepts[c].notes[id]).map(p => ({ name:p.name, note:p.concepts[c].notes[id] }));
+  const nh = notes.map(n => `<div class="cnote" title="${esc(n.note)}">${P ? '' : `<b>${esc(n.name)}:</b> `}${esc(n.note)}</div>`).join("");
+  return `<li class="card rk ${top?'top':''} ${inF?'ranked':''}" data-id="${esc(id)}" style="--tone:var(${b.tone})">
+    <span class="handle" aria-hidden="true">${ICON.grip}</span>
+    <div><div class="qtext">${esc(item.text)} ${meta.join("")}</div>${nh}</div>
+    <div class="right">${inF ? `<button class="ib added" data-act="unfin" title="In the final list (click to remove)">${ICON.check}</button>` : `<button class="ib" data-act="fin" title="Add to the final list">${ICON.plus}</button>`}<span class="num">${top?i+1:""}</span></div>
+  </li>`;
+}
+function renderCMid(){
+  const c = cid(), P = K.active === ALL ? null : K.people[K.active];
+  const nav = $("#cNav"), head = $("#cHead"), list = $("#cList");
+  if(!K.ids.length){
+    nav.style.display = "none";
+    head.innerHTML = `<h3>Compare everyone's rankings</h3><p>Import the files your team exported. You can select several at once.</p>`;
+    list.innerHTML = `<li class="cons-empty"><button class="btn primary big" data-act="import">Import files</button><span class="hint">Re-importing someone's file replaces their earlier one.</span></li>`;
+    return;
+  }
+  nav.style.display = "";
+  const secs = BUCKETS.length + 1;
+  K.view = ((K.view % secs) + secs) % secs;
+  $("#cOf").textContent = (K.view + 1) + " of " + secs;
+  if(P && !P.concepts[c]){
+    $("#cPill").innerHTML = "";
+    head.innerHTML = `<h3>${esc(P.name)} didn't do Concept ${CC().n}</h3><p>Their file only has the other concept. Pick someone else or switch concepts.</p>`;
+    list.innerHTML = ""; return;
+  }
+  const tot = peopleIn(c).length;
+  if(K.view === 0){
+    $("#cPill").innerHTML = `<span class="tab on" style="--tone:var(--accent)"><span class="dot"></span>Shortlist</span>`;
+    let ids, combMap = {};
+    if(P) ids = P.concepts[c].shortlist.filter(CQ);
+    else { const cb = combined(c); cb.forEach(m => combMap[m.id] = m); ids = cb.map(m => m.id); }
+    head.innerHTML = `<div class="head-row"><div><h3 style="--tone:var(--accent)"><span class="dot"></span>${P ? esc(P.name) + "'s shortlist" : "Everyone combined"}</h3>
+      <p>${P ? `Their Ranking Area, top to bottom.` : `Every shortlisted question, scored across ${tot} ${tot>1?'people':'person'}: #1 = 10 pts, #7 = 4, below the top 7 = 1.`}</p></div>
+      ${ids.length ? `<button class="btn" data-act="moveall" title="Add every card here to the end of the final list">Move all ${ICON.arrow}</button>` : ''}</div>`;
+    list.innerHTML = ids.length ? ids.map((id,i) => srcCard(id, i, true, P, P ? null : combMap[id])).join("") : `<li class="hint">${P ? 'Their shortlist is empty.' : 'Nobody has shortlisted anything for this concept yet.'}</li>`;
+    if(ids.length > TOP_RANK){ const cut = document.createElement("li"); cut.className = "cutline"; cut.textContent = "Below the top 7"; list.children[TOP_RANK].before(cut); }
+  } else {
+    const b = BUCKETS[K.view - 1];
+    $("#cPill").innerHTML = `<span class="tab on" style="--tone:var(${b.tone})"><span class="dot"></span>${esc(b.short)}</span>`;
+    const ids = P ? (P.concepts[c].buckets[b.id] && P.concepts[c].buckets[b.id].length ? P.concepts[c].buckets[b.id] : baseOrder(b.id, K.custom)).filter(CQ) : bucketCombined(c, b.id);
+    head.innerHTML = `<h3 style="--tone:var(${b.tone})"><span class="dot"></span>${esc(b.title)}</h3><p>${P ? `In ${esc(P.name)}'s order.` : `Ordered by average position across everyone.`} Top ${TOP_BUCKET} highlighted.</p>`;
+    list.innerHTML = ids.map((id,i) => srcCard(id, i, false, P, null)).join("");
+  }
+}
+function renderCFinal(){
+  const c = cid(), F = finalOf(c), tot = peopleIn(c).length, L = $("#fList");
+  const ids = F.ranking.filter(CQ);
+  L.innerHTML = ids.map((id,i) => {
+    const item = CQ(id), b = cBucket(id), by = pickedBy(c, id), note = F.notes[id] || "", open = openFNotes.has(id);
+    return `<li class="card rk ${i<TOP_RANK?'top':''} ${open?'open':''}" data-id="${esc(id)}" style="--tone:var(${b.tone})">
+      <span class="handle" aria-hidden="true">${ICON.grip}</span>
+      <div><div class="qtext">${esc(item.text)} <span class="bk">${esc(b.short)}</span>${tot?`<span class="bk" style="color:var(--muted)" title="${esc(by.join(', ') || 'Nobody shortlisted this')}">${by.length}/${tot} picked</span>`:''}</div>${note && !open ? `<div class="note-preview">${esc(note)}</div>` : ''}</div>
+      <div class="right"><button class="ib ${note?'has-note':''}" data-act="fnote" title="${note?'Edit note':'Add a note'}">${ICON.note}</button><button class="ib" data-act="unfin" title="Remove from final list">${ICON.x}</button><span class="num">${i<TOP_RANK?i+1:''}</span></div>
+      <div class="note-box"><textarea data-fnote="${esc(id)}" placeholder="Why this made the final list. Optional." maxlength="1000">${esc(note)}</textarea></div>
+    </li>`;
+  }).join("");
+  if(ids.length > TOP_RANK){ const cut = document.createElement("li"); cut.className = "cutline"; cut.textContent = "Below the top 7"; L.children[TOP_RANK].before(cut); }
+  L.classList.toggle("empty", !ids.length);
+  $("#fEmpty").style.display = ids.length ? "none" : "grid";
+  $("#fCounter").innerHTML = `<b>${Math.min(ids.length, TOP_RANK)}</b> / ${TOP_RANK}${ids.length > TOP_RANK ? ` · ${ids.length - TOP_RANK} extra` : ''}`;
+  $("#fTools").style.visibility = ids.length ? "visible" : "hidden";
+}
+
+/* ---- actions ---- */
+function addFinal(id){ const F = finalOf(cid()); if(!F.ranking.includes(id)){ F.ranking.push(id); saveK(); renderCMid(); renderCFinal(); } }
+function removeFinal(id){ const F = finalOf(cid()); F.ranking = F.ranking.filter(x => x !== id); saveK(); renderCMid(); renderCFinal(); }
+async function moveAll(){
+  const c = cid(), P = K.active === ALL ? null : K.people[K.active];
+  const ids = P ? P.concepts[c].shortlist.filter(CQ) : combined(c).map(m => m.id);
+  const F = finalOf(c), add = ids.filter(id => !F.ranking.includes(id));
+  if(!add.length){ toast("They're all in the final list already"); return; }
+  if(F.ranking.length){
+    const ok = await confirmDlg("Add to the final list?", `${add.length} card${add.length>1?'s':''} will go to the end of the final list. Cards already in it are skipped.`, "Add");
+    if(!ok) return;
+  }
+  F.ranking.push(...add); saveK(); renderCMid(); renderCFinal(); toast(`Moved ${add.length} card${add.length>1?'s':''} to the final list`);
+}
+async function importPeople(files){
+  let added = 0, replaced = 0; const errs = [];
+  for(const f of files){
+    try{
+      const p = parsePerson(JSON.parse(await f.text()), f.name);
+      if(K.people[p.id]) replaced++; else { added++; K.ids.push(p.id); }
+      K.people[p.id] = p;
+    }catch(e){ errs.push(`${f.name}: ${e.message || "not valid JSON"}`); }
+  }
+  rebuildCustom(); saveK(); renderCons();
+  if(added || replaced) toast(`Imported ${added + replaced} file${added+replaced>1?'s':''}${replaced?` (${replaced} replaced)`:''}`);
+  if(errs.length) alertDlg(`Couldn't load ${errs.length} file${errs.length>1?'s':''}`, errs.join("\n"));
+}
+function finalText(){
+  const c = cid(), cd = CC(), F = finalOf(c), tot = peopleIn(c).length;
+  const lines = [`Mystic's Musings · Concept ${cd.n}: ${cd.title}`, `Final questions${tot ? ` (from ${tot} ${tot>1?'people':'person'})` : ''}`, ""];
+  F.ranking.filter(CQ).forEach((id,i) => {
+    if(i === TOP_RANK) lines.push("", "Also considered:");
+    const b = cBucket(id);
+    lines.push(`${i+1}. ${CQ(id).text}  [${b.short}${tot ? ` · picked by ${pickedBy(c,id).length}/${tot}` : ''}]`);
+    if(F.notes[id]) lines.push(`   Note: ${F.notes[id]}`);
+  });
+  return lines.join("\n");
+}
+async function copyFinal(){
+  const t = finalText();
+  try{ await navigator.clipboard.writeText(t); }
+  catch(e){ const ta = document.createElement("textarea"); ta.value = t; ta.style.position = "fixed"; ta.style.opacity = "0"; document.body.appendChild(ta); ta.select(); try{ document.execCommand("copy"); }catch(_){} ta.remove(); }
+  toast("Final list copied");
+}
+function exportFinal(){
+  const data = {
+    app: APP_ID, type: "final", schemaVersion: 1, exportedAt: new Date().toISOString(),
+    participants: K.ids.map(id => K.people[id].name),
+    concepts: CONCEPTS.map(cd => {
+      const F = K.finals[cd.id]; if(!F || !F.ranking.length) return null;
+      const comb = {}; combined(cd.id).forEach(m => comb[m.id] = m);
+      return { id: cd.id, title: `Concept ${cd.n} — ${cd.title}`, peopleCount: peopleIn(cd.id).length,
+        final: F.ranking.filter(CQ).map((id,i) => ({ rank:i+1, inTop7:i<TOP_RANK, id, text:CQ(id).text, bucket:CQ(id).bucket, note:F.notes[id]||"", pickedBy:pickedBy(cd.id,id), points:(comb[id]||{}).pts||0 })) };
+    }).filter(Boolean)
+  };
+  if(!data.concepts.length){ toast("The final lists are empty"); return; }
+  const d = new Date(), ds = d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+  const fname = `question-ladder_FINAL_${ds}.json`;
+  const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([JSON.stringify(data, null, 2)], {type:"application/json"})); a.download = fname;
+  document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 1500);
+  toast("Saved " + fname);
+}
+
+/* ---- wiring ---- */
+$("#people").addEventListener("click", async e => {
+  const rm = e.target.closest("[data-rm]");
+  if(rm){
+    e.stopPropagation(); const p = K.people[rm.dataset.rm];
+    const ok = await confirmDlg(`Remove ${p.name}?`, "Their file is taken out of the comparison. Cards already in your final list stay.", "Remove");
+    if(!ok) return;
+    delete K.people[p.id]; K.ids = K.ids.filter(x => x !== p.id); if(K.active === p.id) K.active = ALL;
+    rebuildCustom(); saveK(); renderCons(); return;
+  }
+  const ch = e.target.closest("[data-p]"); if(ch){ K.active = ch.dataset.p; saveK(); renderCons(); }
+});
+$("#people").addEventListener("keydown", e => { if((e.key === "Enter" || e.key === " ") && e.target.matches(".pchip[data-p]")){ e.preventDefault(); e.target.click(); } });
+$("#cPrev").onclick = () => { K.view--; saveK(); renderCMid(); };
+$("#cNext").onclick = () => { K.view++; saveK(); renderCMid(); };
+$("#cImport").onclick = () => $("#cFile").click();
+$("#cFile").addEventListener("change", e => { const fs = [...e.target.files]; e.target.value = ""; if(fs.length) importPeople(fs); });
+$("#consView").addEventListener("click", e => {
+  const b = e.target.closest("[data-act]"); if(!b) return;
+  const act = b.dataset.act, li = b.closest(".card"), id = li && li.dataset.id;
+  if(act === "import") $("#cFile").click();
+  else if(act === "moveall") moveAll();
+  else if(act === "fin") addFinal(id);
+  else if(act === "unfin") removeFinal(id);
+  else if(act === "fnote"){
+    if(openFNotes.has(id)) openFNotes.delete(id); else openFNotes.add(id);
+    renderCFinal();
+    if(openFNotes.has(id)){ const ta = $(`#fList textarea[data-fnote="${CSS.escape(id)}"]`); if(ta) ta.focus(); }
+  }
+  else if(act === "fcopy") copyFinal();
+  else if(act === "fexport") exportFinal();
+  else if(act === "fclear"){
+    confirmDlg(`Clear the Concept ${CC().n} final list?`, "This empties the final list and its notes. The imported files stay.", "Clear").then(ok => {
+      if(!ok) return; K.finals[cid()] = { ranking:[], notes:{} }; openFNotes.clear(); saveK(); renderCMid(); renderCFinal();
+    });
+  }
+});
+$("#fList").addEventListener("input", e => {
+  const ta = e.target.closest("textarea[data-fnote]"); if(!ta) return;
+  const F = finalOf(cid()), id = ta.dataset.fnote;
+  if(ta.value.trim()) F.notes[id] = ta.value; else delete F.notes[id];
+  saveK();
+  const btn = ta.closest(".card").querySelector('[data-act="fnote"]'); if(btn) btn.classList.toggle("has-note", !!ta.value.trim());
+});
+function initConsSortables(){
+  Sortable.create($("#cList"), {
+    group:{ name:"cf", pull:"clone", put:false }, sort:false, animation:160, draggable:".card",
+    filter:".ib", preventOnFilter:false, delay:120, delayOnTouchOnly:true, fallbackTolerance:4,
+    onStart(){ $("#fList").classList.add("drop-hot"); },
+    onEnd(){ $("#fList").classList.remove("drop-hot"); }
+  });
+  Sortable.create($("#fList"), {
+    group:{ name:"cf", pull:false, put:true }, sort:true, animation:160, draggable:".card",
+    filter:".ib, textarea, .cutline", preventOnFilter:false, delay:120, delayOnTouchOnly:true, fallbackTolerance:4,
+    onAdd(evt){
+      const id = evt.item.dataset.id, F = finalOf(cid()); evt.item.remove();
+      if(F.ranking.includes(id)){ toast("Already in the final list"); renderCFinal(); return; }
+      const idx = Math.max(0, Math.min(F.ranking.length, evt.newDraggableIndex != null ? evt.newDraggableIndex : F.ranking.length));
+      F.ranking.splice(idx, 0, id); saveK(); renderCMid(); renderCFinal();
+    },
+    onUpdate(){ finalOf(cid()).ranking = [...$("#fList").querySelectorAll(".card")].map(li => li.dataset.id); saveK(); renderCMid(); renderCFinal(); }
+  });
+}
+
+/* ---- mode switch ---- */
+function renderModeTabs(){
+  $("#modeTabs").innerHTML = [["mine","My ranking"],["cons","Consolidated"]].map(([m,l]) => `<button class="${K.mode===m?'on':''}" role="tab" aria-selected="${K.mode===m}" data-m="${m}">${l}</button>`).join("");
+}
+function applyMode(){
+  const cons = K.mode === "cons";
+  $("#mineView").hidden = cons; $("#consView").hidden = !cons;
+  $("#actionsBar").style.display = cons ? "none" : "";
+  $("#footMine").hidden = cons; $("#footCons").hidden = !cons;
+  renderModeTabs();
+  if(cons) renderCons();
+}
+$("#modeTabs").addEventListener("click", e => { const b = e.target.closest("[data-m]"); if(b && b.dataset.m !== K.mode){ K.mode = b.dataset.m; saveK(); applyMode(); window.scrollTo({top:0}); } });
+
 /* ---------------- Boot ---------------- */
 try { localStorage.setItem(APP_ID+":probe","1"); localStorage.removeItem(APP_ID+":probe"); }
 catch(e){ savedOK = false; const el = $("#savedNote"); el.classList.add("warn"); el.textContent = "Can't save in this browser. Export to keep your work"; }
 if(S.activeConcept > 0) seedFromConcept1(C()); else C();
 render();
-if(typeof Sortable !== "undefined") initSortables();
+if(typeof Sortable !== "undefined"){ initSortables(); initConsSortables(); }
 else toast("Drag and drop unavailable. Use the ＋ buttons instead");
+applyMode();
 function closeWelcome(){ $("#welcome").hidden = true; }
 $("#welGo").onclick = () => { closeWelcome(); startTour(); };
 $("#welSkip").onclick = () => { closeWelcome(); S.toured = true; save(); };

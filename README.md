@@ -11,6 +11,9 @@ A small web app the team uses to rank reader questions for the **Mystic's Musing
 4. Switch to **Concept 2** with the tabs in the header and do the same.
 5. Type your name and press **Export**, then send the `.json` file to the design team.
 
+## Consolidated tab (design team)
+Switch to **Consolidated** in the header and import everyone's files (several at once). Pick **Everyone combined** or a person, drag cards (or use **Move all**) into the **Final list**, then **Copy as text** or **Export**.
+
 Work saves automatically in your browser, so you can close the page and come back on the same computer.
 
 The whole app is the single file `index.html` (no build step). Drag and drop uses [SortableJS](https://github.com/SortableJS/Sortable) (MIT), included inline.
