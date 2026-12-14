@@ -17,3 +17,6 @@ Switch to **Consolidated** in the header and import everyone's files (several at
 Work saves automatically in your browser, so you can close the page and come back on the same computer.
 
 The whole app is the single file `index.html` (no build step). Drag and drop uses [SortableJS](https://github.com/SortableJS/Sortable) (MIT), included inline.
+
+## Final Structure (design team)
+In Consolidated, press **Send to structure** under the Final Ranking. Each top-7 card becomes a landing-page section with a header title, its questions (lead question first, the rest collapsible) and notes. Drag sections to reorder; the rest wait in the tray. **Import** accepts a Final Ranking or structure file.

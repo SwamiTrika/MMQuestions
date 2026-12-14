@@ -307,6 +307,41 @@ main>section{min-width:0}
 .seg button{border:0;background:transparent;color:var(--muted);font-size:12px;padding:4px 10px;border-radius:6px}
 .seg button.on{background:var(--panel-2);color:var(--text)}
 
+/* Final Structure */
+.sendbtn{width:100%;justify-content:center;margin-top:10px;padding:11px 14px;font-size:14px}
+.sec-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px}
+.sec{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 14px 14px;display:flex;flex-direction:column;gap:6px}
+.sec.sortable-ghost{opacity:.35}
+.sec-top{display:flex;align-items:center;gap:8px}
+.sec-handle{cursor:grab;color:var(--faint);display:grid;place-items:center;padding:4px}
+.sec-handle svg{width:12px;height:16px}
+.sec-num{width:26px;height:26px;border-radius:8px;background:var(--accent);color:var(--accent-ink);display:grid;place-items:center;font-weight:700;font-size:13px;flex:none}
+.sec-title{flex:1;min-width:0;background:transparent;border:1px solid transparent;border-radius:8px;padding:6px 8px;font-size:17px;font-weight:650;outline:0}
+.sec-title:hover{border-color:var(--line-2)}
+.sec-title:focus{border-color:var(--accent);background:var(--bg)}
+.sec-title::placeholder{color:var(--faint);font-weight:500}
+.sec-label{font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:6px 0 0 2px}
+ul.sq{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:4px;min-height:8px}
+.sec:not(.open) ul.sq > li.card:not(:first-child){display:none}
+#structView.dragging ul.sq{min-height:38px;border:1.5px dashed var(--line-2);border-radius:10px;padding:3px}
+#structView.dragging .sec:not(.open) ul.sq > li.card:not(:first-child){display:grid}
+.sq-card.lead{background:color-mix(in srgb,var(--tone) 12%,var(--panel-2));border-color:color-mix(in srgb,var(--tone) 40%,transparent);border-left-color:var(--tone)}
+.sq-card.lead .qtext{font-size:14.5px;font-weight:600}
+.leadtag{display:block;font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--tone);font-weight:700;margin-bottom:1px}
+.sq-toggle{align-self:flex-start;background:none;border:0;color:var(--muted);font-size:12.5px;padding:2px 4px;border-radius:6px}
+.sq-toggle:hover{color:var(--text);background:rgba(255,255,255,.04)}
+.sq-empty{margin:0 2px}
+.sec-notes{width:100%;resize:none;overflow:hidden;background:var(--bg);border:1px solid var(--line-2);border-radius:8px;padding:8px 10px;font-size:13.5px;line-height:1.45;outline:0;min-height:44px}
+.sec-notes:focus{border-color:var(--accent)}
+.sec-add{list-style:none}
+.sec-add .btn{width:100%;justify-content:center;border-style:dashed;background:transparent}
+.tray #stUnused{gap:4px;min-height:80px}
+#stCtx{top:100px !important;max-height:calc(100vh - 120px) !important}
+#structView .col-h{min-height:20px}
+#structView .ftools{border-top:0;margin-top:14px;padding-top:0}
+@media (hover:hover){ .sq-card .ib{opacity:0;transition:opacity .12s} .sq-card:hover .ib,.sq-card:focus-within .ib{opacity:1} }
+#stList .cons-empty{background:var(--panel);border:1px solid var(--line);border-radius:14px}
+
 /* Modal */
 dialog{background:#1c2029;color:var(--text);border:1px solid var(--line-2);border-radius:14px;padding:20px;max-width:440px;width:calc(100vw - 32px)}
 dialog::backdrop{background:rgba(5,6,9,.7)}
@@ -439,12 +474,41 @@ dialog input{width:100%;background:var(--bg);border:1px solid var(--line-2);bord
           <span class="spacer"></span>
           <button class="btn ghost" data-act="fclear">Clear</button>
         </div>
+        <button class="btn primary sendbtn" data-act="tostruct" id="fSend">Send to structure <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" width="15" height="15"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
       </div>
     </section>
   </div>
 </div>
 
-<p class="foot" id="footCons" hidden>Imported files and your final lists are saved in this browser. <b>Export</b> saves both concepts' final lists to one file.</p>
+<div id="structView" hidden>
+  <div class="grid3">
+    <section id="stCtx" class="ctxcol" aria-label="Concept"></section>
+    <section aria-label="Landing page sections">
+      <div class="col-h"><h2 id="stTitle">Landing page</h2><span class="counter" id="stCount"></span></div>
+      <ul class="sec-list" id="stList"></ul>
+      <div class="ftools" id="stTools">
+        <button class="btn" data-act="stcopy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a1 1 0 0 1 1-1h9"/></svg>Copy as text</button>
+        <button class="btn" data-act="stexport"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>Export</button>
+        <button class="btn" data-act="stimport"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 15V3M7 8l5-5 5 5M5 21h14"/></svg>Import</button>
+        <span class="spacer"></span>
+        <button class="btn ghost" data-act="tostruct" title="Rebuild from the Final Ranking">Rebuild</button>
+        <button class="btn ghost" data-act="stclear">Clear</button>
+      </div>
+      <input type="file" id="stFile" accept="application/json,.json" multiple hidden>
+    </section>
+    <section aria-label="Unused questions">
+      <div class="col-h"><h2>Tray</h2></div>
+      <div class="panel tray">
+        <div class="rank-head"><div><h3>Unused questions</h3><p>Questions not in a section. Drag them into a section, or drag one out of a section to park it here.</p></div></div>
+        <ul class="list" id="stUnused"></ul>
+        <p class="hint" id="stUnusedEmpty">Empty. Everything is in a section.</p>
+      </div>
+    </section>
+  </div>
+</div>
+
+<p class="foot" id="footStruct" hidden>The structure is saved in this browser. <b>Export</b> saves both concepts to one file, and <b>Import</b> loads a structure or Final Ranking file.</p>
+<p class="foot" id="footCons" hidden>Imported files and your final lists are saved in this browser. <b>Export</b> saves both concepts' final lists to one file. <b>Import files</b> also takes a final list file.</p>
 <p class="foot" id="footMine">Your work saves automatically in this browser, so you can close the page and come back to it on the same computer. When you're done, press <b>Export</b> and send the file to the design team.</p>
 
 <div id="toast" role="status" aria-live="polite"></div>
@@ -875,8 +939,9 @@ function setConcept(i){
   const brought = i > 0 ? seedFromConcept1(cs) : 0;
   openNotes.clear(); save(); render();
   if(K.mode === "cons") renderCons();
+  if(K.mode === "struct") renderStruct();
   window.scrollTo({top:0});
-  if(K.mode === "cons") toast(`Concept ${CONCEPTS[i].n}`);
+  if(K.mode !== "mine") toast(`Concept ${CONCEPTS[i].n}`);
   else if(i > 0 && !wasSeeded) toast(brought ? `Brought over your ${brought} Common pick${brought>1?"s":""} from Concept 1` : "Common bucket order carried over from Concept 1");
   else toast(`Switched to Concept ${CONCEPTS[i].n}`);
 }
@@ -1346,6 +1411,7 @@ function renderCFinal(){
   const sub = allFinalIds(F).length - F.ranking.length;
   $("#fCounter").innerHTML = `<b>${Math.min(ids.length, TOP_RANK)}</b> / ${TOP_RANK}${ids.length > TOP_RANK ? ` · ${ids.length - TOP_RANK} extra` : ''}${sub ? ` · ${sub} grouped` : ''}`;
   $("#fTools").style.visibility = ids.length ? "visible" : "hidden";
+  $("#fSend").style.display = ids.length ? "" : "none";
   L.querySelectorAll("ul.sub").forEach(makeFinalSortable);
 }
 /* ---- actions ---- */
@@ -1412,7 +1478,9 @@ async function importPeople(files){
   let added = 0, replaced = 0; const errs = [];
   for(const f of files){
     try{
-      const p = parsePerson(JSON.parse(await f.text()), f.name);
+      const j = JSON.parse(await f.text());
+      if(j && j.app === APP_ID && (j.type === "final" || j.type === "structure")){ await importFinalOrStructure(j); continue; }
+      const p = parsePerson(j, f.name);
       if(K.people[p.id]) replaced++; else { added++; K.ids.push(p.id); }
       K.people[p.id] = p;
     }catch(e){ errs.push(`${f.name}: ${e.message || "not valid JSON"}`); }
@@ -1495,6 +1563,7 @@ $("#consView").addEventListener("click", e => {
   else if(act === "frename") renameFinal(li, id);
   else if(act === "sort"){ K.sort = b.dataset.s; saveK(); renderCMid(); }
   else if(act === "team") loadTeam(true);
+  else if(act === "tostruct") sendToStructure();
   else if(act === "fnote"){
     if(openFNotes.has(id)) openFNotes.delete(id); else openFNotes.add(id);
     renderCFinal();
@@ -1562,24 +1631,283 @@ async function loadTeam(manual){
 
 /* ---- mode switch ---- */
 function renderModeTabs(){
-  $("#modeTabs").innerHTML = [["mine","My ranking"],["cons","Consolidated"]].map(([m,l]) => `<button class="${K.mode===m?'on':''}" role="tab" aria-selected="${K.mode===m}" data-m="${m}">${l}</button>`).join("");
+  $("#modeTabs").innerHTML = [["mine","My ranking"],["cons","Consolidated"],["struct","Final Structure"]].map(([m,l]) => `<button class="${K.mode===m?'on':''}" role="tab" aria-selected="${K.mode===m}" data-m="${m}">${l}</button>`).join("");
 }
 function applyMode(){
-  const cons = K.mode === "cons";
-  $("#mineView").hidden = cons; $("#consView").hidden = !cons;
-  $("#actionsBar").style.display = cons ? "none" : "";
-  $("#footMine").hidden = cons; $("#footCons").hidden = !cons;
+  const cons = K.mode === "cons", st = K.mode === "struct";
+  $("#mineView").hidden = cons || st; $("#consView").hidden = !cons; $("#structView").hidden = !st;
+  $("#actionsBar").style.display = (cons || st) ? "none" : "";
+  $("#footMine").hidden = cons || st; $("#footCons").hidden = !cons; $("#footStruct").hidden = !st;
   renderModeTabs();
+  if(st){ if(!K.teamLoaded && !K.ids.length && TEAM_RESULTS.length) loadTeam(false); renderStruct(); }
   if(cons){ if(!K.teamLoaded && !K.ids.length && TEAM_RESULTS.length) loadTeam(false); else renderCons(); }
 }
 $("#modeTabs").addEventListener("click", e => { const b = e.target.closest("[data-m]"); if(b && b.dataset.m !== K.mode){ K.mode = b.dataset.m; saveK(); applyMode(); window.scrollTo({top:0}); } });
+
+
+/* ================= Final Structure ================= */
+const ST_TOP = TOP_RANK;
+function structOf(c){ const st = K.structure = K.structure || {}; return st[c] = st[c] || { sections:[], unused:[], labels:{} }; }
+const newSid = () => "s" + Date.now().toString(36) + Math.random().toString(36).slice(2,5);
+function stText(St, id){ return St.labels[id] || (CQ(id) ? CQ(id).text : id); }
+
+// Final Ranking -> sections: each top-7 card (with its sub cards) becomes a section; the rest go to the tray.
+async function sendToStructure(){
+  const c = cid(), F = finalOf(c), top = F.ranking.filter(CQ);
+  if(!top.length){ toast("The final list is empty"); return; }
+  const St = structOf(c);
+  if(St.sections.length){
+    const ok = await confirmDlg(`Replace the Concept ${CC().n} structure?`, "The Final Structure for this concept will be rebuilt from the Final Ranking. Section titles and notes you wrote there will be lost.", "Replace");
+    if(!ok) return;
+  }
+  const sections = top.slice(0, ST_TOP).map(id => ({
+    sid:newSid(), title: F.labels[id] || CQ(id).text, notes: F.notes[id] || "", open:false,
+    qs:[id, ...(F.children[id] || []).filter(CQ)]
+  }));
+  const unused = top.slice(ST_TOP).flatMap(id => [id, ...(F.children[id] || []).filter(CQ)]);
+  const labels = {}; Object.keys(F.labels).forEach(k => labels[k] = F.labels[k]);
+  K.structure[c] = { sections, unused, labels, builtAt:new Date().toISOString() };
+  K.mode = "struct"; saveK(); applyMode(); window.scrollTo({top:0});
+  toast(`${sections.length} sections built${unused.length ? `, ${unused.length} questions in the tray` : ''}`);
+}
+
+function sqCard(St, id, isLead, inTray){
+  const item = CQ(id), b = cBucket(id); if(!item || !b) return "";
+  const c = cid(), tot = peopleIn(c).length, by = pickedBy(c, id);
+  return `<li class="card rk sq-card ${isLead?'lead':''}" data-id="${esc(id)}" style="--tone:var(${b.tone})">
+    <span class="handle" aria-hidden="true">${ICON.grip}</span>
+    <div><div class="qtext">${isLead?'<span class="leadtag">Lead question</span>':''}${esc(stText(St, id))} <span class="bk">${esc(b.short)}</span>${tot?`<span class="bk" style="color:var(--muted)" title="${esc(by.join(', ') || 'Nobody shortlisted this')}">${by.length}/${tot} picked</span>`:''}</div>
+      ${St.labels[id] ? `<div class="orig">Originally: ${esc(item.text)}</div>` : ''}</div>
+    <div class="right"><button class="ib" data-act="qrename" title="Reword this question">${ICON.edit}</button>${inTray ? '' : `<button class="ib" data-act="qpark" title="Move to the tray">${ICON.x}</button>`}</div>
+  </li>`;
+}
+function renderStruct(){
+  const c = cid(), cd = CC(), St = structOf(c), F = finalOf(c);
+  $("#stTitle").textContent = `Concept ${cd.n} landing page`;
+  // left: concept reference (with your own edits from My ranking)
+  const t = conceptText(cd, S.concepts[cd.id]);
+  $("#stCtx").innerHTML = `<div class="col-h"><h2>Concept</h2></div>
+    <details class="ctx-card concept" open><summary><div><div class="ctx-label">${esc(cd.label)}</div><h3>${esc(t.name)}</h3></div><span class="chev" aria-hidden="true"></span></summary>
+    <div class="tag">${esc(t.tagline)}</div><dl class="cdl">${FIELDS.filter(f => !["name","tagline"].includes(f.key)).map(f => `<div><dt>${esc(f.label)}</dt><dd class="${f.quote?'quote':''}">${f.quote?'“':''}${esc(t[f.key])}${f.quote?'”':''}</dd></div>`).join("")}</dl></details>`;
+  // middle: sections
+  const L = $("#stList");
+  if(!St.sections.length){
+    L.innerHTML = `<li class="cons-empty">${F.ranking.length
+      ? `<p class="hint" style="margin:0">Build the page from your Concept ${cd.n} Final Ranking: each of the top 7 cards becomes a section.</p><button class="btn primary big" data-act="tostruct">Build from Final Ranking</button>`
+      : `<p class="hint" style="margin:0">No Final Ranking for Concept ${cd.n} yet. Make one in Consolidated, or import a final list file.</p>`}
+      <button class="btn" data-act="stimport">Import a file</button><button class="btn ghost" data-act="staddsec">Start with a blank section</button></li>`;
+  } else {
+    L.innerHTML = St.sections.map((s,i) => {
+      const qs = s.qs.filter(CQ), more = qs.length - 1;
+      return `<li class="sec ${s.open?'open':''}" data-sid="${s.sid}">
+        <div class="sec-top">
+          <span class="sec-handle" title="Drag to reorder sections">${ICON.grip}</span>
+          <span class="sec-num">${i+1}</span>
+          <input class="sec-title" data-sid="${s.sid}" value="${esc(s.title)}" placeholder="Section header title" maxlength="200" aria-label="Section ${i+1} header title">
+          <button class="ib" data-act="secdel" title="Delete section (its questions go to the tray)">${ICON.trash}</button>
+        </div>
+        <div class="sec-label">Questions</div>
+        <ul class="sq" data-sid="${s.sid}">${qs.map((id,j) => sqCard(St, id, j === 0)).join("")}</ul>
+        ${qs.length ? '' : '<div class="hint sq-empty">Drag a question here from another section or the tray.</div>'}
+        ${more > 0 ? `<button class="sq-toggle" data-act="sectoggle">${s.open ? 'Hide' : 'Show'} ${more} more question${more>1?'s':''} ${s.open ? '▴' : '▾'}</button>` : ''}
+        <div class="sec-label">Notes</div>
+        <textarea class="sec-notes" data-sid="${s.sid}" rows="2" placeholder="What this section needs to do, content ideas, visuals…">${esc(s.notes)}</textarea>
+      </li>`;
+    }).join("") + `<li class="sec-add"><button class="btn" data-act="staddsec">${ICON.plus} Add section</button></li>`;
+    L.querySelectorAll(".sec-notes").forEach(autoSize);
+  }
+  // right: tray
+  const U = St.unused.filter(CQ);
+  $("#stUnused").innerHTML = U.map(id => sqCard(St, id, false, true)).join("");
+  $("#stUnusedEmpty").style.display = U.length ? "none" : "block";
+  $("#stCount").innerHTML = `<b>${St.sections.length}</b> section${St.sections.length===1?'':'s'} · ${St.sections.reduce((n,s) => n + s.qs.length, 0)} questions`;
+  $("#stTools").style.visibility = St.sections.length ? "visible" : "hidden";
+  L.querySelectorAll("ul.sq").forEach(makeSqSortable);
+}
+
+/* ---- syncing after drags ---- */
+let stSyncT = null;
+function syncStructFromDOM(){
+  clearTimeout(stSyncT);
+  stSyncT = setTimeout(() => {
+    const St = structOf(cid()), byId = {}; St.sections.forEach(s => byId[s.sid] = s);
+    const seen = new Set(), sections = [];
+    [...$("#stList").querySelectorAll(":scope > li.sec")].forEach(li => {
+      const s = byId[li.dataset.sid]; if(!s) return;
+      s.qs = [...li.querySelectorAll(":scope > ul.sq > li.card")].map(q => q.dataset.id).filter(id => id && CQ(id) && !seen.has(id) && seen.add(id));
+      sections.push(s);
+    });
+    St.sections = sections;
+    St.unused = [...$("#stUnused").querySelectorAll(":scope > li.card")].map(q => q.dataset.id).filter(id => id && CQ(id) && !seen.has(id) && seen.add(id));
+    saveK(); renderStruct();
+  }, 0);
+}
+const sqOpts = () => ({
+  group:{ name:"sq", pull:true, put:true }, sort:true, animation:160, draggable:".card",
+  filter:".ib, input, textarea", preventOnFilter:false, delay:120, delayOnTouchOnly:true, fallbackTolerance:4,
+  onStart(){ $("#structView").classList.add("dragging"); },
+  onEnd(){ $("#structView").classList.remove("dragging"); syncStructFromDOM(); }
+});
+function makeSqSortable(el){ if(!el._sortable) el._sortable = Sortable.create(el, sqOpts()); }
+function initStructSortables(){
+  Sortable.create($("#stList"), {
+    group:"sec", animation:180, handle:".sec-handle", draggable:".sec",
+    onEnd(){ syncStructFromDOM(); }
+  });
+  makeSqSortable($("#stUnused"));
+}
+
+/* ---- actions ---- */
+function secById(sid){ return structOf(cid()).sections.find(s => s.sid === sid); }
+function renameSq(li, id){
+  const St = structOf(cid()), box = li.querySelector(".qtext"), orig = CQ(id).text;
+  box.innerHTML = `<input class="edit-input" maxlength="240" value="${esc(stText(St, id))}" placeholder="${esc(orig)}">`;
+  const inp = box.querySelector("input"); inp.focus(); inp.select();
+  let done = false;
+  const finish = commit => { if(done) return; done = true; const v = inp.value.trim();
+    if(commit){ if(!v || v === orig) delete St.labels[id]; else St.labels[id] = v; saveK(); } renderStruct(); };
+  inp.addEventListener("keydown", e => { if(e.key === "Enter"){ e.preventDefault(); finish(true); } if(e.key === "Escape") finish(false); });
+  inp.addEventListener("blur", () => finish(true));
+}
+function structText(){
+  const c = cid(), cd = CC(), St = structOf(c);
+  const out = [`Mystic's Musings landing page · Concept ${cd.n}: ${cd.title}`, `Final structure · ${St.sections.length} sections`, ""];
+  St.sections.forEach((s,i) => {
+    const qs = s.qs.filter(CQ);
+    out.push(`${i+1}. ${s.title || "(Untitled section)"}`);
+    qs.forEach((id,j) => out.push(`   ${j ? "–" : "Lead:"} ${stText(St, id)}`));
+    if(s.notes.trim()) out.push(`   Notes: ${s.notes.trim().replace(/\n/g, "\n          ")}`);
+    out.push("");
+  });
+  const U = St.unused.filter(CQ);
+  if(U.length){ out.push("Not used:"); U.forEach(id => out.push(`   – ${stText(St, id)}`)); }
+  return out.join("\n");
+}
+async function copyStruct(){
+  const t = structText();
+  try{ await navigator.clipboard.writeText(t); }
+  catch(e){ const ta = document.createElement("textarea"); ta.value = t; ta.style.position = "fixed"; ta.style.opacity = "0"; document.body.appendChild(ta); ta.select(); try{ document.execCommand("copy"); }catch(_){} ta.remove(); }
+  toast("Structure copied");
+}
+function downloadJSON(obj, fname){
+  const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([JSON.stringify(obj, null, 2)], {type:"application/json"})); a.download = fname;
+  document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 1500);
+}
+function exportStruct(){
+  const d = new Date(), ds = d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+  const data = { app:APP_ID, type:"structure", schemaVersion:1, exportedAt:d.toISOString(),
+    concepts: CONCEPTS.filter(cd => K.structure && K.structure[cd.id] && K.structure[cd.id].sections.length).map(cd => {
+      const St = K.structure[cd.id];
+      const q = id => ({ id, text:stText(St, id), originalText:CQ(id).text, bucket:CQ(id).bucket, custom:!!CQ(id).custom });
+      return { id:cd.id, title:`Concept ${cd.n} — ${cd.title}`,
+        sections: St.sections.map((s,i) => ({ order:i+1, title:s.title, notes:s.notes, questions:s.qs.filter(CQ).map((id,j) => Object.assign({ lead:j===0 }, q(id))) })),
+        unused: St.unused.filter(CQ).map(q) };
+    }) };
+  if(!data.concepts.length){ toast("No structure to export yet"); return; }
+  const fname = `question-ladder_STRUCTURE_${ds}.json`; downloadJSON(data, fname); toast("Saved " + fname);
+}
+
+// Import a final-list or structure file (restores into this browser)
+function registerCustomFrom(items){
+  items.forEach(it => { if(it && typeof it.id === "string" && !BASE[it.id] && !K.custom[it.id] && typeof (it.originalText || it.text) === "string" && BUCKETS.some(b => b.id === it.bucket))
+    K.custom[it.id] = { id:it.id, text:(it.originalText || it.text).slice(0,240), bucket:it.bucket, custom:true }; });
+}
+async function importFinalOrStructure(j){
+  if(j.type === "final"){
+    const cs = (j.concepts || []).filter(c => CONCEPTS.some(x => x.id === c.id));
+    if(!cs.length) throw new Error("no final lists in it");
+    const ok = await confirmDlg("Load this final list?", `This replaces your Final Ranking for ${cs.map(c => "Concept " + CONCEPTS.find(x => x.id === c.id).n).join(" and ")} with the one in the file.`, "Load");
+    if(!ok) return false;
+    cs.forEach(c => {
+      registerCustomFrom((c.final || []).concat(...(c.final || []).map(e => e.grouped || [])));
+      const F = { ranking:[], notes:{}, children:{}, labels:{} };
+      (c.final || []).forEach(e => {
+        if(!CQ(e.id)) return; F.ranking.push(e.id);
+        if(e.note) F.notes[e.id] = e.note;
+        if(e.originalText && e.text && e.text !== e.originalText) F.labels[e.id] = e.text;
+        const kids = (e.grouped || []).filter(g => CQ(g.id));
+        if(kids.length) F.children[e.id] = kids.map(g => g.id);
+        kids.forEach(g => { if(g.note) F.notes[g.id] = g.note; });
+      });
+      K.finals[c.id] = F;
+    });
+    saveK(); toast("Final Ranking loaded"); return true;
+  }
+  if(j.type === "structure"){
+    const cs = (j.concepts || []).filter(c => CONCEPTS.some(x => x.id === c.id));
+    if(!cs.length) throw new Error("no structure in it");
+    const ok = await confirmDlg("Load this structure?", `This replaces your Final Structure for ${cs.map(c => "Concept " + CONCEPTS.find(x => x.id === c.id).n).join(" and ")}.`, "Load");
+    if(!ok) return false;
+    cs.forEach(c => {
+      const all = (c.sections || []).flatMap(s => s.questions || []).concat(c.unused || []);
+      registerCustomFrom(all);
+      const labels = {}; all.forEach(q => { if(q.originalText && q.text && q.text !== q.originalText) labels[q.id] = q.text; });
+      K.structure = K.structure || {};
+      K.structure[c.id] = { labels,
+        sections:(c.sections || []).map(s => ({ sid:newSid(), title:s.title || "", notes:s.notes || "", open:false, qs:(s.questions || []).map(q => q.id).filter(CQ) })),
+        unused:(c.unused || []).map(q => q.id).filter(CQ) };
+    });
+    saveK(); toast("Structure loaded"); return true;
+  }
+  return null;
+}
+async function stImportFiles(files){
+  for(const f of files){
+    try{
+      const j = JSON.parse(await f.text());
+      if(!j || j.app !== APP_ID) throw new Error("not a Question Ladder file");
+      const r = await importFinalOrStructure(j);
+      if(r === null) throw new Error("this is a team member's file. Import it in Consolidated instead");
+    }catch(e){ alertDlg("Couldn't load " + f.name, e.message || "The file isn't valid JSON."); }
+  }
+  renderStruct();
+}
+
+/* ---- wiring ---- */
+$("#structView").addEventListener("click", async e => {
+  const b = e.target.closest("[data-act]"); if(!b) return;
+  const act = b.dataset.act, St = structOf(cid());
+  const sec = b.closest("li.sec"), card = b.closest("li.card");
+  if(act === "tostruct") sendToStructure();
+  else if(act === "stimport") $("#stFile").click();
+  else if(act === "staddsec"){ St.sections.push({ sid:newSid(), title:"", notes:"", open:true, qs:[] }); saveK(); renderStruct(); const ins = $("#stList").querySelectorAll(".sec-title"); if(ins.length) ins[ins.length-1].focus(); }
+  else if(act === "sectoggle"){ const s = secById(sec.dataset.sid); s.open = !s.open; saveK(); renderStruct(); }
+  else if(act === "secdel"){
+    const s = secById(sec.dataset.sid);
+    const ok = await confirmDlg(`Delete section ${St.sections.indexOf(s)+1}?`, `“${s.title || "Untitled"}” and its notes are removed. Its ${s.qs.length} question${s.qs.length===1?'':'s'} go to the tray.`, "Delete");
+    if(!ok) return;
+    St.unused = s.qs.concat(St.unused); St.sections = St.sections.filter(x => x !== s); saveK(); renderStruct();
+  }
+  else if(act === "qpark"){
+    const id = card.dataset.id;
+    St.sections.forEach(s => s.qs = s.qs.filter(x => x !== id));
+    if(!St.unused.includes(id)) St.unused.unshift(id);
+    saveK(); renderStruct();
+  }
+  else if(act === "qrename") renameSq(card, card.dataset.id);
+  else if(act === "stcopy") copyStruct();
+  else if(act === "stexport") exportStruct();
+  else if(act === "stclear"){
+    const ok = await confirmDlg(`Clear the Concept ${CC().n} structure?`, "All sections, titles and notes for this concept are removed. Your Final Ranking stays.", "Clear");
+    if(!ok) return; K.structure[cid()] = { sections:[], unused:[], labels:{} }; saveK(); renderStruct();
+  }
+});
+$("#structView").addEventListener("input", e => {
+  const t = e.target, sid = t.dataset && t.dataset.sid; if(!sid) return;
+  const s = secById(sid); if(!s) return;
+  if(t.classList.contains("sec-title")) s.title = t.value;
+  if(t.classList.contains("sec-notes")){ s.notes = t.value; autoSize(t); }
+  saveK();
+});
+$("#structView").addEventListener("keydown", e => { if(e.key === "Enter" && e.target.classList.contains("sec-title")){ e.preventDefault(); e.target.blur(); } });
+$("#stFile").addEventListener("change", e => { const fs = [...e.target.files]; e.target.value = ""; if(fs.length) stImportFiles(fs); });
 
 /* ---------------- Boot ---------------- */
 try { localStorage.setItem(APP_ID+":probe","1"); localStorage.removeItem(APP_ID+":probe"); }
 catch(e){ savedOK = false; const el = $("#savedNote"); el.classList.add("warn"); el.textContent = "Can't save in this browser. Export to keep your work"; }
 if(S.activeConcept > 0) seedFromConcept1(C()); else C();
 render();
-if(typeof Sortable !== "undefined"){ initSortables(); initConsSortables(); }
+if(typeof Sortable !== "undefined"){ initSortables(); initConsSortables(); initStructSortables(); }
 else toast("Drag and drop unavailable. Use the ＋ buttons instead");
 applyMode();
 function closeWelcome(){ $("#welcome").hidden = true; }
