@@ -342,6 +342,10 @@ ul.sq{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:
 @media (hover:hover){ .sq-card .ib{opacity:0;transition:opacity .12s} .sq-card:hover .ib,.sq-card:focus-within .ib{opacity:1} }
 #stList .cons-empty{background:var(--panel);border:1px solid var(--line);border-radius:14px}
 
+.st-right{display:inline-flex;align-items:center;gap:10px}
+.btn.sm{padding:4px 9px;font-size:12px}
+.btn.sm svg{width:13px;height:13px}
+
 /* Modal */
 dialog{background:#1c2029;color:var(--text);border:1px solid var(--line-2);border-radius:14px;padding:20px;max-width:440px;width:calc(100vw - 32px)}
 dialog::backdrop{background:rgba(5,6,9,.7)}
@@ -435,6 +439,7 @@ dialog input{width:100%;background:var(--bg);border:1px solid var(--line-2);bord
   <div class="cons-bar">
     <span class="cons-label">People</span>
     <div id="people"></div>
+    <button class="btn ghost" id="cHelp" title="Show the walkthrough"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .9-1 1.7M12 17h.01"/></svg>Help</button>
     <button class="btn ghost" data-act="team" id="cTeam" title="Load the results files built into this page">Team results</button>
     <button class="btn" id="cImport"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 15V3M7 8l5-5 5 5M5 21h14"/></svg>Import files</button>
     <input type="file" id="cFile" accept="application/json,.json" multiple hidden>
@@ -484,7 +489,7 @@ dialog input{width:100%;background:var(--bg);border:1px solid var(--line-2);bord
   <div class="grid3">
     <section id="stCtx" class="ctxcol" aria-label="Concept"></section>
     <section aria-label="Landing page sections">
-      <div class="col-h"><h2 id="stTitle">Landing page</h2><span class="counter" id="stCount"></span></div>
+      <div class="col-h"><h2 id="stTitle">Landing page</h2><span class="st-right"><span class="counter" id="stCount"></span><button class="btn ghost sm" id="stHelp" title="Show the walkthrough"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .9-1 1.7M12 17h.01"/></svg>Help</button></span></div>
       <ul class="sec-list" id="stList"></ul>
       <div class="ftools" id="stTools">
         <button class="btn" data-act="stcopy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a1 1 0 0 1 1-1h9"/></svg>Copy as text</button>
@@ -1138,8 +1143,8 @@ const TOUR = [
 ];
 let tourI = 0;
 function placeTour(){
-  const step = TOUR[tourI]; const el = $(step.sel);
-  const topBar = step.sel === "#actionsBar" || step.sel === "#conceptTabs";
+  const step = TOURSET[tourI]; const el = $(step.sel);
+  const topBar = step.sel === "#actionsBar" || step.sel === "#conceptTabs" || step.top;
   const headH = topBar ? 0 : document.querySelector("header").getBoundingClientRect().height;
   if(topBar) window.scrollTo(0,0);
   else {
@@ -1151,11 +1156,11 @@ function placeTour(){
   const top = Math.max(headH + 4, r.top - pad), left = Math.max(6, r.left - pad);
   const h = Math.min(vh - top - 6, r.height + pad*2), w = Math.min(vw - left - 6, r.width + pad*2);
   Object.assign($("#tourHole").style, { top:top+"px", left:left+"px", width:w+"px", height:h+"px" });
-  $("#tourStep").textContent = `Step ${tourI+1} of ${TOUR.length}`;
+  $("#tourStep").textContent = `Step ${tourI+1} of ${TOURSET.length}`;
   $("#tourTitle").textContent = step.title; $("#tourBody").innerHTML = step.body;
-  $("#tourDots").innerHTML = TOUR.map((_,i)=>`<i class="${i===tourI?'on':''}"></i>`).join("");
+  $("#tourDots").innerHTML = TOURSET.map((_,i)=>`<i class="${i===tourI?'on':''}"></i>`).join("");
   $("#tourBack").style.visibility = tourI ? "visible" : "hidden";
-  $("#tourNext").textContent = tourI === TOUR.length-1 ? "Got it" : "Next";
+  $("#tourNext").textContent = tourI === TOURSET.length-1 ? "Got it" : "Next";
   const card = $("#tourCard"); const cw = card.offsetWidth, ch = card.offsetHeight;
   let cx, cy;
   if(r.right + 16 + cw < vw){ cx = r.right + 16; cy = Math.min(Math.max(12, r.top), vh - ch - 12); }
@@ -1164,10 +1169,20 @@ function placeTour(){
   else { cx = (vw - cw)/2; cy = vh - ch - 16; }
   card.style.left = cx + "px"; card.style.top = cy + "px";
 }
-function startTour(){ tourI = 0; $("#tourShade").classList.add("on"); placeTour(); $("#tourNext").focus(); }
-function endTour(){ $("#tourShade").classList.remove("on"); S.toured = true; save(); }
-$("#helpBtn").onclick = startTour;
-$("#tourNext").onclick = () => { if(tourI < TOUR.length-1){ tourI++; placeTour(); } else endTour(); };
+let TOURSET = TOUR, tourMode = "mine";
+function visibleSteps(steps){ return steps.filter(st => { const el = $(st.sel); if(!el) return false; const r = el.getBoundingClientRect(); return r.width > 0 && r.height > 0 && getComputedStyle(el).visibility !== "hidden"; }); }
+function startTour(steps, mode){
+  TOURSET = visibleSteps(steps || TOUR); tourMode = mode || "mine";
+  if(!TOURSET.length) return;
+  tourI = 0; $("#tourShade").classList.add("on"); placeTour(); $("#tourNext").focus();
+}
+function endTour(){
+  $("#tourShade").classList.remove("on");
+  if(tourMode === "mine"){ S.toured = true; save(); }
+  else { K.tours = K.tours || {}; K.tours[tourMode] = true; saveK(); }
+}
+$("#helpBtn").onclick = () => startTour(TOUR, "mine");
+$("#tourNext").onclick = () => { if(tourI < TOURSET.length-1){ tourI++; placeTour(); } else endTour(); };
 $("#tourBack").onclick = () => { if(tourI){ tourI--; placeTour(); } };
 $("#tourSkip").onclick = endTour;
 addEventListener("resize", () => { if($("#tourShade").classList.contains("on")) placeTour(); });
@@ -1644,6 +1659,32 @@ function syncTeam(){
   if(names.length) toast(`Added ${names.join(", ")}'s results`);
 }
 
+/* ---- walkthroughs for Consolidated and Final Structure ---- */
+const TOUR_CONS = [
+  { sel:".cons-bar", top:true, title:"Everyone's results", body:`<p>Every team member's exported file shows up here as a name.</p><ul><li><b>Everyone combined</b> merges all of them. Click a name to see one person's picks.</li><li><b>Import files</b> adds more people (select several at once). Re-importing someone replaces their old file.</li><li>× removes a person. A faded name didn't do this concept.</li></ul>` },
+  { sel:"#cctx", title:"What they changed", body:`<p>The audience and concept, as each person left them.</p><ul><li>For one person, edited fields are marked, with the original crossed out underneath.</li><li>For Everyone combined, each person's edit is listed under the original.</li></ul>` },
+  { sel:"#cNav", title:"Browse their rankings", body:`<p>Use the <b>arrows</b> to step through 7 views: the shortlist first, then the six buckets in that person's order (or everyone's average order).</p>` },
+  { sel:"#cHead", title:"How the combined list is ranked", body:`<ul><li><b>Strength</b> (default): how high people placed a question. Several people placing it high validates it; a lone pick counts for less, and lots of low picks don't add up.</li><li><b>Most picked</b>: plain popularity, for comparison.</li><li>Cards show the average place, how many people picked it, a green <b>Validated</b> badge (2+ people put it in their top 3) and any notes.</li></ul>` },
+  { sel:"#cList", title:"Pick for the final list", body:`<ul><li>Drag a card to the Final list, or press <b>＋</b>.</li><li><b>Move all</b> sends the whole shortlist across in one go; cards already there are skipped.</li><li>Cards already in the final list show <b>Final #</b>.</li></ul>` },
+  { sel:"#fPanel", title:"Your Final Ranking", body:`<p>This list is yours and stays put when you switch people.</p><ul><li>Drag to rank. The top 7 are numbered.</li><li><b>Group similar questions:</b> drag a card onto another, or press the indent button to put it under the card above (2a, 2b…).</li><li>The <b>pencil</b> rewords a parent into one merged question; the <b>speech bubble</b> adds a note.</li><li><b>Copy as text</b> or <b>Export</b> the list. <b>Send to structure</b> turns the top 7 into landing-page sections.</li></ul>` }
+];
+const TOUR_STRUCT = [
+  { sel:"#stCtx", title:"The concept", body:`<p>The concept this page is built for, for reference while you work. Switch concepts with the tabs at the top; each concept has its own structure.</p>` },
+  { sel:"#stList > li.sec", title:"A landing-page section", body:`<p>Each of the top 7 cards from your Final Ranking became a section.</p><ul><li>Type over the <b>header title</b>.</li><li>Only the <b>lead question</b> shows. Press <b>Show more</b> to see the rest, and drag one to the top to make it the lead.</li><li><b>Notes</b> are for what the section needs to do, content and visuals.</li></ul>` },
+  { sel:"#stList", title:"Arrange the page", body:`<ul><li>Drag the <b>⋮⋮ handle</b> to reorder sections.</li><li>Drag questions between sections.</li><li>× parks a question in the tray; the bin deletes a section (its questions go to the tray).</li><li><b>Add section</b> at the bottom gives you a blank one.</li></ul>` },
+  { sel:".tray", title:"The tray", body:`<p>Questions that aren't in a section, including everything below the top 7. Drag any of them into a section when you need it.</p>` },
+  { sel:"#stTools", title:"Share and save", body:`<ul><li><b>Copy as text</b>: a numbered outline to paste anywhere.</li><li><b>Export</b> saves both concepts' structures; <b>Import</b> loads a structure or Final Ranking file.</li><li><b>Rebuild</b> starts over from the Final Ranking.</li></ul>` }
+];
+$("#cHelp").onclick = () => startTour(TOUR_CONS, "cons");
+$("#stHelp").onclick = () => startTour(TOUR_STRUCT, "struct");
+function maybeAutoTour(mode){
+  if($("#tourShade").classList.contains("on") || !$("#welcome").hidden) return;
+  if(K.tours && K.tours[mode]) return;
+  if(mode === "cons" && !K.ids.length) return;
+  if(mode === "struct" && !structOf(cid()).sections.length) return;   // wait until there's something to show
+  setTimeout(() => startTour(mode === "cons" ? TOUR_CONS : TOUR_STRUCT, mode), 350);
+}
+
 /* ---- mode switch ---- */
 function renderModeTabs(){
   $("#modeTabs").innerHTML = [["mine","My ranking"],["cons","Consolidated"],["struct","Final Structure"]].map(([m,l]) => `<button class="${K.mode===m?'on':''}" role="tab" aria-selected="${K.mode===m}" data-m="${m}">${l}</button>`).join("");
@@ -1654,8 +1695,8 @@ function applyMode(){
   $("#actionsBar").style.display = (cons || st) ? "none" : "";
   $("#footMine").hidden = cons || st; $("#footCons").hidden = !cons; $("#footStruct").hidden = !st;
   renderModeTabs();
-  if(st){ syncTeam(); renderStruct(); }
-  if(cons){ syncTeam(); renderCons(); }
+  if(st){ syncTeam(); renderStruct(); maybeAutoTour("struct"); }
+  if(cons){ syncTeam(); renderCons(); maybeAutoTour("cons"); }
 }
 $("#modeTabs").addEventListener("click", e => { const b = e.target.closest("[data-m]"); if(b && b.dataset.m !== K.mode){ K.mode = b.dataset.m; saveK(); applyMode(); window.scrollTo({top:0}); } });
 
@@ -1926,7 +1967,7 @@ if(typeof Sortable !== "undefined"){ initSortables(); initConsSortables(); initS
 else toast("Drag and drop unavailable. Use the ＋ buttons instead");
 applyMode();
 function closeWelcome(){ $("#welcome").hidden = true; }
-$("#welGo").onclick = () => { closeWelcome(); startTour(); };
+$("#welGo").onclick = () => { closeWelcome(); startTour(TOUR, "mine"); };
 $("#welSkip").onclick = () => { closeWelcome(); S.toured = true; save(); };
 if(!S.toured){ $("#welcome").hidden = false; $("#welGo").focus(); }
 })();
